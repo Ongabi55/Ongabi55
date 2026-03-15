@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donation Successful!</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper centered">
+    <div class="card status-card">
+      <div class="status-icon success-icon">&#10003;</div>
+      <h1 class="status-title">Thank You!</h1>
+      <p class="status-message" id="successMessage">Your donation was received successfully.</p>
+      <p class="status-ref" id="refDisplay"></p>
+      <a href="/" class="btn-donate" style="display:inline-block;text-decoration:none;margin-top:1rem;">
+        Make Another Donation
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('name') || 'Friend';
+    const amount = params.get('amount');
+    const ref = params.get('ref');
+
+    document.getElementById('successMessage').textContent =
+      `Thank you, ${name}! Your donation of ₦${amount} has been received. We are grateful for your support.`;
+
+    if (ref) {
+      document.getElementById('refDisplay').textContent = `Transaction Reference: ${ref}`;
+    }
+  </script>
+</body>
+</html>
